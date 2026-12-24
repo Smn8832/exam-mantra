@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ऑनलाइन मॉक टेस्ट | Exam Mantra</title>
+<meta name="description" content="Exam Mantra पर सामान्य सरकारी परीक्षा अभ्यास के लिए समयबद्ध ऑनलाइन मॉक टेस्ट दें।">
+<style>
+:root{--blue:#173f73;--light:#f2f6fb;--green:#16834a;--red:#c0392b;--border:#d9e2ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--light);color:#182433;line-height:1.6}
+header{background:var(--blue);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0 0 5px;font-size:27px}
+header p{margin:0}
+main{max-width:900px;margin:22px auto;padding:0 13px}
+.panel,.question-card,.result-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px rgba(20,50,80,.05)}
+.info{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pill{background:#eaf1fa;color:var(--blue);padding:6px 11px;border-radius:20px;font-weight:bold;font-size:14px}
+button{border:0;border-radius:8px;padding:11px 17px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#e8eef6;color:#183b63}
+.danger{background:#a93226;color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+#testArea[hidden],#resultArea[hidden]{display:none}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#timer{font-size:20px;font-weight:bold;color:#a93226;background:#fff1ef;padding:7px 13px;border-radius:8px}
+.progress{height:9px;background:#e6edf5;border-radius:10px;overflow:hidden;margin:12px 0}
+#progressFill{height:100%;width:0;background:var(--green);transition:width .2s}
+.question-title{font-size:19px;font-weight:bold;margin:12px 0}
+.options{display:grid;gap:10px;margin-top:15px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:11px;cursor:pointer}
+.option:has(input:checked){border-color:var(--blue);background:#edf4fc}
+.option input{margin-top:6px;accent-color:var(--blue);transform:scale(1.15)}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+.navbtn{padding:7px 0;background:#edf1f6;color:#23364d;font-size:13px}
+.navbtn.answered{background:#d8f1e2;color:#12643a}
+.navbtn.current{outline:2px solid var(--blue)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;margin-top:18px}
+.small{font-size:13px;color:#536273}
+.result-score{font-size:34px;font-weight:bold;color:var(--green)}
+.review-item{border-top:1px solid var(--border);padding:12px 0}
+.correct{color:var(--green);font-weight:bold}
+.wrong{color:var(--red);font-weight:bold}
+footer{text-align:center;padding:20px;color:#526173}
+a{color:#dcecff}
+@media(max-width:520px){header h1{font-size:23px}.panel,.question-card,.result-card{padding:14px}.navgrid{grid-template-columns:repeat(6,1fr)}.question-title{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 Exam Mantra – ऑनलाइन मॉक टेस्ट</h1>
+<p>अभ्यास करें • समय का ध्यान रखें • अपना परिणाम देखें</p>
+</header>
+<main>
+<section class="panel" id="intro">
+<h2>सामान्य सरकारी परीक्षा मॉक टेस्ट</h2>
+<p>यह अभ्यास टेस्ट SSC, Railway, Police और राज्य स्तरीय परीक्षाओं की बुनियादी तैयारी के लिए बनाया गया है। इसमें सामान्य ज्ञान, गणित, रीजनिंग, विज्ञान और हिंदी के प्रश्न हैं।</p>
+<div class="info">
+<span class="pill">30 प्रश्न</span><span class="pill">30 मिनट</span><span class="pill">प्रत्येक प्रश्न 1 अंक</span><span class="pill">गलत उत्तर पर कोई नकारात्मक अंक नहीं</span>
+</div>
+<p class="small">यह सामान्य अभ्यास टेस्ट है, किसी एक परीक्षा का आधिकारिक पेपर या नवीनतम आधिकारिक परीक्षा-पैटर्न नहीं। परीक्षा के वास्तविक नियम संबंधित आधिकारिक अधिसूचना से जाँचें।</p>
+<button class="primary" id="startBtn">मॉक टेस्ट शुरू करें</button>
+</section>
+
+<section id="testArea" hidden>
+<div class="panel">
+<div class="topline"><strong id="questionCounter">प्रश्न 1 / 30</strong><span id="timer">30:00</span></div>
+<div class="progress"><div id="progressFill"></div></div>
+<div class="small" id="answeredCount">हल किए गए प्रश्न: 0 / 30</div>
+<div class="navgrid" id="questionNav"></div>
+</div>
+<div class="question-card">
+<div class="small" id="subjectLabel">विषय</div>
+<div class="question-title" id="questionText"></div>
+<div class="options" id="options"></div>
+<div class="actions">
+<button class="secondary" id="prevBtn">← पिछला</button>
+<button class="secondary" id="nextBtn">अगला →</button>
+</div>
+</div>
+<div class="panel">
+<p class="small">सभी प्रश्न हल करने के बाद ही टेस्ट जमा करें। जमा करने के बाद उत्तर बदले नहीं जा सकेंगे।</p>
+<button class="danger" id="submitBtn">टेस्ट जमा करें</button>
+</div>
+</section>
+
+<section id="resultArea" hidden>
+<div class="result-card">
+<h2>आपका परिणाम</h2>
+<div class="result-score" id="scoreText">0 / 30</div>
+<p id="resultSummary"></p>
+<div class="info"><span class="pill" id="correctPill"></span><span class="pill" id="wrongPill"></span><span class="pill" id="unattemptedPill"></span></div>
+<button class="primary" id="retryBtn">दोबारा टेस्ट दें</button>
+<a href="index.html" style="margin-left:12px;color:#173f73">होमपेज पर जाएँ</a>
+</div>
+<div class="result-card">
+<h3>उत्तर और व्याख्या</h3>
+<div id="review"></div>
+</div>
+</section>
+</main>
+<footer>© Exam Mantra | सीखते रहें, आगे बढ़ते रहें।</footer>
+
+<script>
+const questions = [
+{ s:"सामान्य ज्ञान", q:"भारत का संविधान कब लागू हुआ?", o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"], a:1, e:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ। 26 नवंबर 1949 को इसे अंगीकृत किया गया था।" },
+{ s:"गणित", q:"240 का 25% कितना है?", o:["40","50","60","80"], a:2, e:"25% = 1/4; इसलिए 240 ÷ 4 = 60।" },
+{ s:"रीजनिंग", q:"श्रृंखला पूरी करें: 2, 4, 8, 16, __", o:["20","24","30","32"], a:3, e:"हर अगली संख्या पिछली संख्या की दोगुनी है। 16 × 2 = 32।" },
+{ s:"विज्ञान", q:"पौधे प्रकाश संश्लेषण के दौरान मुख्यतः कौन-सी गैस लेते हैं?", o:["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"], a:1, e:"प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड और पानी का उपयोग करके भोजन बनाते हैं।" },
+{ s:"हिंदी", q:"'विद्यालय' का सही संधि-विच्छेद क्या है?", o:["विद्या + आलय","विद + यालय","विद्या + लय","वि + द्यालय"], a:0, e:"विद्यालय = विद्या + आलय।" },
+{ s:"सामान्य ज्ञान", q:"भारत की संसद के कितने सदन हैं?", o:["एक","दो","तीन","चार"], a:1, e:"भारतीय संसद के दो सदन हैं—लोकसभा और राज्यसभा। राष्ट्रपति भी संसद का अंग है।" },
+{ s:"गणित", q:"यदि  अभीष्ट संख्या का  एक-तिहाई 15 है, तो संख्या क्या है?", o:["30","35","45","60"], a:2, e:"संख्या = 15 × 3 = 45।" },
+{ s:"रीजनिंग", q:"इनमें से अलग कौन है?", o:["त्रिभुज","वर्ग","वृत्त","आम"], a:3, e:"पहले तीन ज्यामितीय आकृतियाँ हैं, जबकि आम एक फल है।" },
+{ s:"विज्ञान", q:"मानव शरीर में रक्त को छानने का मुख्य कार्य कौन करता है?", o:["हृदय","फेफड़े","गुर्दे","आमाशय"], a:2, e:"गुर्दे रक्त से अपशिष्ट पदार्थ छानकर मूत्र बनाने में मदद करते हैं।" },
+{ s:"हिंदी", q:"'आकाश' का पर्यायवाची शब्द कौन-सा है?", o:["गगन","पवन","अनल","नीर"], a:0, e:"गगन, नभ और अंबर आकाश के पर्यायवाची हैं।" },
+{ s:"सामान्य ज्ञान", q:"राजस्थान की राजधानी कौन-सी है?", o:["जोधपुर","जयपुर","उदयपुर","कोटा"], a:1, e:"जयपुर राजस्थान की राजधानी है।" },
+{ s:"गणित", q:"12 और 18 का लघुत्तम समापवर्त्य (LCM) क्या है?", o:["24","30","36","48"], a:2, e:"12 = 2²×3 और 18 = 2×3²; LCM = 2²×3² = 36।" },
+{ s:"रीजनिंग", q:"यदि CAT को DBU लिखा जाए, तो DOG को कैसे लिखेंगे?", o:["EPH","CNG","FQI","EOG"], a:0, e:"हर अक्षर के बाद आने वाला अगला अक्षर लिया गया है: D→E, O→P, G→H।" },
+{ s:"विज्ञान", q:"पानी का रासायनिक सूत्र क्या है?", o:["CO₂","O₂","H₂O","NaCl"], a:2, e:"पानी के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है: H₂O।" },
+{ s:"हिंदी", q:"'सुंदर' शब्द का विलोम क्या है?", o:["मनोहर","कुरूप","आकर्षक","सुगम"], a:1, e:"सुंदर का विलोम कुरूप है।" },
+{ s:"सामान्य ज्ञान", q:"भारत का राष्ट्रीय पशु कौन है?", o:["सिंह","हाथी","बाघ","तेंदुआ"], a:2, e:"बाघ भारत का राष्ट्रीय पशु है।" },
+{ s:"गणित", q:"एक वस्तु 500 रुपये में खरीदी और 600 रुपये में बेची गई। लाभ प्रतिशत कितना है?", o:["10%","15%","20%","25%"], a:2, e:"लाभ = 600−500 = 100; लाभ प्रतिशत = (100/500)×100 = 20%।" },
+{ s:"रीजनिंग", q:"दिन : रात :: उजाला : ?", o:["सूरज","अंधेरा","सुबह","दोपहर"], a:1, e:"दिन का विपरीत रात है, उसी प्रकार उजाले का विपरीत अंधेरा है।" },
+{ s:"विज्ञान", q:"सामान्य वायुदाब पर पानी का क्वथनांक कितना होता है?", o:["0°C","50°C","100°C","150°C"], a:2, e:"सामान्य वायुदाब पर पानी 100°C पर उबलता है।" },
+{ s:"हिंदी", q:"'राम ने फल खाया।' इस वाक्य में कर्ता कौन है?", o:["राम","फल","खाया","ने"], a:0, e:"जिसके द्वारा कार्य किया जाता है, वह कर्ता होता है। यहाँ राम कर्ता है।" },
+{ s:"सामान्य ज्ञान", q:"हरियाणा राज्य का गठन किस वर्ष हुआ?", o:["1956","1960","1966","1972"], a:2, e:"हरियाणा 1 नवंबर 1966 को पंजाब से अलग होकर राज्य बना।" },
+{ s:"गणित", q:"5, 10, 15, 20 का औसत कितना है?", o:["10","12.5","15","17.5"], a:1, e:"औसत = (5+10+15+20) ÷ 4 = 12.5।" },
+{ s:"रीजनिंग", q:"अंग्रेजी वर्णमाला में M के बाद कौन-सा अक्षर आता है?", o:["L","N","O","P"], a:1, e:"अंग्रेजी वर्णमाला में M के तुरंत बाद N आता है।" },
+{ s:"विज्ञान", q:"ध्वनि किस माध्यम में यात्रा नहीं कर सकती?", o:["ठोस","द्रव","गैस","निर्वात"], a:3, e:"ध्वनि के संचरण के लिए माध्यम आवश्यक है; निर्वात में ध्वनि नहीं चलती।" },
+{ s:"हिंदी", q:"'जो कभी न मरे' के लिए एक शब्द क्या है?", o:["अजर","अमर","अटल","अजेय"], a:1, e:"जो कभी न मरे, उसे अमर कहते हैं।" },
+{ s:"सामान्य ज्ञान", q:"भारत का सर्वोच्च न्यायालय कहाँ स्थित है?", o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"], a:1, e:"भारत का सर्वोच्च न्यायालय नई दिल्ली में स्थित है।" },
+{ s:"गणित", q:"800 का 10% कितना होगा?", o:["8","40","80","100"], a:2, e:"10% = 1/10; 800 ÷ 10 = 80।" },
+{ s:"रीजनिंग", q:"यदि आज सोमवार है, तो 3 दिन बाद कौन-सा दिन होगा?", o:["मंगलवार","बुधवार","गुरुवार","शुक्रवार"], a:2, e:"सोमवार के बाद मंगलवार, बुधवार और गुरुवार आते हैं।" },
+{ s:"विज्ञान", q:"मानव शरीर की सबसे बड़ी हड्डी कौन-सी है?", o:["फीमर","टिबिया","ह्यूमरस","रेडियस"], a:0, e:"जांघ की हड्डी फीमर मानव शरीर की सबसे बड़ी और मजबूत हड्डी है।" },
+{ s:"हिंदी", q:"'पुस्तक' का बहुवचन क्या है?", o:["पुस्तकों","पुस्तके","पुस्तकें","पुस्तका"], a:2, e:"पुस्तक का सामान्य बहुवचन पुस्तकें है।" }
+];
+
+let current=0, answers=Array(questions.length).fill(null), seconds=30*60, timerId=null, finished=false;
+const $=id=>document.getElementById(id);
+function startTest(){
+  current=0; answers=Array(questions.length).fill(null); seconds=30*60; finished=false;
+  $("intro").hidden=true; $("resultArea").hidden=true; $("testArea").hidden=false;
+  buildNav(); renderQuestion(); updateStatus();
+  clearInterval(timerId); timerId=setInterval(()=>{seconds--; updateTimer(); if(seconds<=0){clearInterval(timerId); submitTest(true);}},1000);
+  updateTimer();
+}
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+function buildNav(){
+  $("questionNav").innerHTML="";
+  questions.forEach((q,i)=>{let b=document.createElement("button");b.className="navbtn";b.textContent=i+1;b.addEventListener("click",()=>{current=i;renderQuestion();});$("questionNav").appendChild(b);});
+}
+function updateStatus(){
+  $("answeredCount").textContent=`हल किए गए प्रश्न: ${answers.filter(x=>x!==null).length} / ${questions.length}`;
+  $("progressFill").style.width=(answers.filter(x=>x!==null).length/questions.length*100)+"%";
+  [...$("questionNav").children].forEach((b,i)=>{b.classList.toggle("answered",answers[i]!==null);b.classList.toggle("current",i===current);});
+}
+function renderQuestion(){
+  const q=questions[current];$("questionCounter").textContent=`प्रश्न ${current+1} / ${questions.length}`;
+  $("subjectLabel").textContent="विषय: "+q.s;$("questionText").textContent=q.q;$("options").innerHTML="";
+  q.o.forEach((opt,i)=>{let label=document.createElement("label");label.className="option";let input=document.createElement("input");input.type="radio";input.name="answer";input.checked=answers[current]===i;input.addEventListener("change",()=>{answers[current]=i;updateStatus();renderQuestion();});let span=document.createElement("span");span.textContent=String.fromCharCode(65+i)+". "+opt;label.append(input,span);$("options").appendChild(label);});
+  $("prevBtn").disabled=current===0;$("nextBtn").disabled=current===questions.length-1;updateStatus();
+}
+function submitTest(auto=false){
+  if(finished)return;
+  if(!auto){let unanswered=answers.filter(x=>x===null).length;if(unanswered>0&&!confirm(`${unanswered} प्रश्न अभी बाकी हैं। क्या आप टेस्ट जमा करना चाहते हैं?`))return;else if(!confirm("टेस्ट जमा करने के बाद उत्तर नहीं बदल सकेंगे। क्या जमा करें?"))return;}
+  finished=true;clearInterval(timerId);$("testArea").hidden=true;$("resultArea").hidden=false;
+  let correct=0,wrong=0,unattempted=0;
+  answers.forEach((a,i)=>{if(a===null)unattempted++;else if(a===questions[i].a)correct++;else wrong++;});
+  $("scoreText").textContent=`${correct} / ${questions.length}`;
+  $("resultSummary").textContent=auto?"समय समाप्त होने पर टेस्ट अपने आप जमा कर दिया गया।":`आपने ${questions.length} में से ${answers.filter(x=>x!==null).length} प्रश्न हल किए।`;
+  $("correctPill").textContent="सही: "+correct;$("wrongPill").textContent="गलत: "+wrong;$("unattemptedPill").textContent="छोड़े: "+unattempted;
+  $("review").innerHTML="";
+  questions.forEach((q,i)=>{let div=document.createElement("div");div.className="review-item";let chosen=answers[i];let status=chosen===null?"प्रयास नहीं किया":chosen===q.a?"सही उत्तर":"गलत उत्तर";let cls=chosen===null?"":chosen===q.a?"correct":"wrong";
+    let p=document.createElement("p");p.innerHTML=`<strong>${i+1}. ${q.q}</strong>`;
+    let st=document.createElement("p");st.className=cls;st.textContent=status;
+    let ans=document.createElement("p");ans.textContent="सही उत्तर: "+q.o[q.a];
+    let exp=document.createElement("p");exp.className="small";exp.textContent="व्याख्या: "+q.e;
+    div.append(p,st,ans,exp);$("review").appendChild(div);});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("startBtn").addEventListener("click",startTest);
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;renderQuestion();}});
+$("submitBtn").addEventListener("click",()=>submitTest(false));
+$("retryBtn").addEventListener("click",startTest);
+</script>
+</body>
+</html>
