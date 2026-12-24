@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Railway Exam Preparation | Exam Mantra</title>
+<meta name="description" content="RRB Group D और NTPC की मुफ्त रेलवे परीक्षा तैयारी, सिलेबस और अभ्यास प्रश्न उत्तर सहित।">
+<link rel="canonical" href="https://smn8832.github.io/exam-mantra/railway.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;line-height:1.6}
+header{background:linear-gradient(120deg,#123b75,#087e9e);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;font-size:30px}
+nav{background:#102e55;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:white;padding:20px;margin:16px 0;border-radius:12px;box-shadow:0 2px 9px #00000010}
+h2{color:#124b83}
+.exam{background:#eaf4ff;padding:14px;border-radius:9px;margin:10px 0}
+button{background:#1264a3;color:white;border:0;padding:11px 18px;border-radius:7px;font-size:16px;cursor:pointer}
+button:hover{background:#0b4779}
+.question{border-top:1px solid #ddd;padding:15px 0}
+.option{display:block;padding:9px;margin:7px 0;background:#f2f5f9;border-radius:7px;cursor:pointer}
+.option input{margin-right:8px}
+.result{font-weight:bold;margin-top:8px}
+footer{text-align:center;background:#102e55;color:white;padding:20px;margin-top:25px}
+.small{font-size:14px;color:#526174}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📘 EXAM MANTRA</h1>
+<p>आपकी तैयारी, आपकी सफलता</p>
+<h2 style="color:white">Railway परीक्षा की मुफ्त तैयारी</h2>
+<p>RRB Group-D • RRB NTPC</p>
+</header>
+
+<nav>
+<a href="index.html">होम</a>
+<a href="ssc.html">SSC</a>
+<a href="#groupd">Group-D</a>
+<a href="#ntpc">NTPC</a>
+<a href="#practice">अभ्यास टेस्ट</a>
+</nav>
+
+<main>
+<section class="card">
+<h2>रेलवे परीक्षा तैयारी केंद्र</h2>
+<p>Exam Mantra पर रेलवे भर्ती परीक्षाओं की तैयारी करें। यहाँ आपको विषयवार अध्ययन सामग्री, अभ्यास प्रश्न और उत्तर की व्याख्या मिलेगी।</p>
+<div class="exam" id="groupd">
+<h3>🚆 RRB Group-D</h3>
+<p>मुख्य विषय: गणित, सामान्य विज्ञान, सामान्य जागरूकता और रीजनिंग।</p>
+</div>
+<div class="exam" id="ntpc">
+<h3>🚉 RRB NTPC</h3>
+<p>मुख्य विषय: गणित, सामान्य बुद्धिमत्ता एवं तर्कशक्ति और सामान्य जागरूकता।</p>
+</div>
+</section>
+
+<section class="card">
+<h2>रेलवे परीक्षा के प्रमुख विषय</h2>
+<ul>
+<li>गणित (Mathematics)</li>
+<li>रीजनिंग (Reasoning)</li>
+<li>सामान्य विज्ञान (General Science)</li>
+<li>सामान्य ज्ञान एवं करंट अफेयर्स</li>
+</ul>
+<p class="small">परीक्षा का वास्तविक पैटर्न, पात्रता और पाठ्यक्रम संबंधित भर्ती की आधिकारिक अधिसूचना से अवश्य जाँचें।</p>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 रेलवे अभ्यास टेस्ट</h2>
+<p>नीचे दिए गए प्रश्नों को हल करें और अंत में अपना परिणाम देखें।</p>
+<div id="quiz"></div>
+<button onclick="checkAnswers()">उत्तर जाँचें</button>
+<div id="score" class="result"></div>
+</section>
+
+<section class="card">
+<h2>तैयारी कैसे करें?</h2>
+<ol>
+<li>रोज गणित और रीजनिंग का अभ्यास करें।</li>
+<li>सामान्य विज्ञान के मूल सिद्धांत पढ़ें।</li>
+<li>प्रतिदिन सामान्य ज्ञान दोहराएँ।</li>
+<li>समय सीमा में मॉक टेस्ट हल करें।</li>
+<li>गलत प्रश्नों की व्याख्या समझें।</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>आधिकारिक जानकारी</h2>
+<p>रेलवे भर्ती की सही जानकारी के लिए आधिकारिक RRB वेबसाइट देखें:</p>
+<a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener">RRB Chandigarh Official Website</a>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Exam Mantra</p>
+<p>यह एक स्वतंत्र शैक्षिक वेबसाइट है, सरकारी वेबसाइट नहीं।</p>
+</footer>
+
+<script>
+const questions = [
+{q:"भारत में पहली यात्री रेलगाड़ी कब चली थी?",o:["1853","1857","1885","1901"],a:0,e:"भारत की पहली यात्री रेलगाड़ी 16 अप्रैल 1853 को मुंबई से ठाणे के बीच चली थी।"},
+{q:"भारत की पहली यात्री रेलगाड़ी किन दो स्थानों के बीच चली?",o:["दिल्ली-आगरा","मुंबई-ठाणे","हावड़ा-पटना","चेन्नई-बेंगलुरु"],a:1,e:"पहली यात्री रेलगाड़ी मुंबई से ठाणे के बीच चली थी।"},
+{q:"भारतीय रेलवे का मुख्यालय कहाँ है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1,e:"भारतीय रेलवे का मुख्यालय नई दिल्ली में है।"},
+{q:"रेलवे बोर्ड की स्थापना किस वर्ष हुई थी?",o:["1901","1905","1925","1947"],a:1,e:"रेलवे बोर्ड की स्थापना 1905 में हुई थी।"},
+{q:"भारत में ब्रॉड गेज की चौड़ाई कितनी है?",o:["1000 मिमी","1435 मिमी","1676 मिमी","762 मिमी"],a:2,e:"भारतीय ब्रॉड गेज की चौड़ाई 1676 मिलीमीटर है।"},
+{q:"25 का 20 प्रतिशत कितना है?",o:["4","5","10","15"],a:1,e:"25 × 20/100 = 5।"},
+{q:"200 का 15 प्रतिशत कितना है?",o:["20","25","30","35"],a:2,e:"200 × 15/100 = 30।"},
+{q:"12 × 12 का मान क्या है?",o:["124","144","132","154"],a:1,e:"12 गुणा 12 = 144।"},
+{q:"एक दर्जन में कितनी वस्तुएँ होती हैं?",o:["10","12","15","20"],a:1,e:"एक दर्जन में 12 वस्तुएँ होती हैं।"},
+{q:"1000 मीटर बराबर कितने किलोमीटर होते हैं?",o:["1","10","100","0.1"],a:0,e:"1000 मीटर = 1 किलोमीटर।"},
+{q:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",o:["20","24","32","36"],a:2,e:"हर संख्या पिछली संख्या की दोगुनी है। अगली संख्या 32 है।"},
+{q:"श्रृंखला पूरी करें: 5, 10, 15, 20, ?",o:["22","25","30","35"],a:1,e:"हर बार 5 जोड़ा जा रहा है। उत्तर 25 है।"},
+{q:"यदि CAT को DBU लिखा जाए तो DOG को क्या लिखेंगे?",o:["EPH","EOG","FPH","DPH"],a:0,e:"हर अक्षर के बाद वाला अक्षर लिया गया है: D→E, O→P, G→H।"},
+{q:"अलग शब्द चुनें।",o:["सेब","आम","गाजर","केला"],a:2,e:"गाजर सब्जी है, जबकि बाकी फल हैं।"},
+{q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2,e:"एक सप्ताह में 7 दिन होते हैं।"},
+{q:"मानव शरीर में रक्त पंप करने वाला अंग कौन सा है?",o:["फेफड़ा","हृदय","गुर्दा","यकृत"],a:1,e:"हृदय रक्त को पूरे शरीर में पंप करता है।"},
+{q:"पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?",o:["श्वसन","प्रकाश संश्लेषण","वाष्पीकरण","पाचन"],a:1,e:"हरे पौधे प्रकाश संश्लेषण द्वारा भोजन बनाते हैं।"},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2,e:"पानी का रासायनिक सूत्र H₂O है।"},
+{q:"सूर्य के सबसे निकट ग्रह कौन सा है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2,e:"बुध सूर्य के सबसे निकट ग्रह है।"},
+{q:"बल की SI इकाई क्या है?",o:["जूल","न्यूटन","वाट","पास्कल"],a:1,e:"बल की SI इकाई न्यूटन है।"}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,i)=>{
+let html = `<div class="question"><b>${i+1}. ${item.q}</b>`;
+item.o.forEach((option,j)=>{
+html += `<label class="option"><input type="radio" name="q${i}" value="${j}">${option}</label>`;
+});
+html += `<div id="ex${i}" class="small"></div></div>`;
+quiz.innerHTML += html;
+});
+
+function checkAnswers(){
+let score=0;
+questions.forEach((item,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+const explanation=document.getElementById("ex"+i);
+if(selected && Number(selected.value)===item.a){
+score++;
+explanation.innerHTML="✅ सही उत्तर। "+item.e;
+explanation.style.color="green";
+}else{
+explanation.innerHTML="❌ सही उत्तर: "+item.o[item.a]+". "+item.e;
+explanation.style.color="#b42318";
+}
+});
+document.getElementById("score").innerText=
+"आपका स्कोर: "+score+" / "+questions.length;
+}
+</script>
+</body>
+</html>
