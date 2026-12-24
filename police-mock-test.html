@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Police Mock Test | Exam Mantra</title>
+<meta name="description" content="पुलिस भर्ती परीक्षाओं के लिए 30 प्रश्नों का मुफ्त ऑनलाइन मॉक टेस्ट।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#222}
+header{background:#123b68;color:white;text-align:center;padding:20px}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #0001}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold;margin-bottom:15px}
+#timer{color:#c62828}
+#question{font-size:20px;font-weight:bold;margin:22px 0}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #ccd5e0;border-radius:8px;cursor:pointer}
+.option:hover{background:#edf4ff}
+.option input{margin-right:10px}
+button{background:#145da0;color:white;border:0;padding:12px 20px;border-radius:7px;font-size:16px;cursor:pointer;margin:5px}
+.secondary{background:#555}
+.submit{background:#168044}
+.nav{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+#numbers{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.num{padding:8px 11px;background:#eee;border-radius:5px;cursor:pointer}
+.num.done{background:#bde7c9}
+.num.active{outline:2px solid #145da0}
+#result{display:none}
+.review{border-bottom:1px solid #ddd;padding:12px 0}
+.correct{color:green}
+.wrong{color:#c62828}
+.small{font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 Exam Mantra</h1>
+<h2>Police भर्ती मॉक टेस्ट</h2>
+<p>आपकी तैयारी, आपकी सफलता</p>
+</header>
+
+<div class="container">
+<div class="card" id="test">
+<div class="info">
+<span id="progress">प्रश्न 1 / 30</span>
+<span id="timer">समय: 30:00</span>
+</div>
+<div id="question"></div>
+<div id="options"></div>
+<div class="nav">
+<button class="secondary" onclick="previousQuestion()">पिछला प्रश्न</button>
+<button onclick="nextQuestion()">अगला प्रश्न</button>
+</div>
+<p class="small">प्रश्न संख्या पर क्लिक करके सीधे उस प्रश्न पर जा सकते हैं।</p>
+<div id="numbers"></div>
+<button class="submit" onclick="submitTest()">टेस्ट जमा करें</button>
+</div>
+
+<div class="card" id="result">
+<h2>आपका Police Mock Test परिणाम</h2>
+<h3 id="score"></h3>
+<p id="details"></p>
+<div id="review"></div>
+<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+<a href="police.html"><button class="secondary">Police अभ्यास पेज पर जाएँ</button></a>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"हरियाणा पुलिस का मुख्यालय कहाँ स्थित है?",o:["रोहतक","पंचकूला","हिसार","गुरुग्राम"],a:1,e:"हरियाणा पुलिस का मुख्यालय पंचकूला में स्थित है।"},
+{q:"हरियाणा राज्य का गठन कब हुआ?",o:["1 नवंबर 1966","15 अगस्त 1947","26 जनवरी 1950","1 मई 1960"],a:0,e:"हरियाणा का गठन 1 नवंबर 1966 को हुआ था।"},
+{q:"हरियाणा की राजधानी कौन-सी है?",o:["रोहतक","चंडीगढ़","करनाल","अंबाला"],a:1,e:"चंडीगढ़ हरियाणा की राजधानी है।"},
+{q:"हरियाणा का राज्य पशु कौन-सा है?",o:["बाघ","काला हिरण","हाथी","शेर"],a:1,e:"काला हिरण हरियाणा का राज्य पशु है।"},
+{q:"कुरुक्षेत्र किस महाकाव्य से संबंधित है?",o:["रामायण","महाभारत","मेघदूत","रघुवंश"],a:1,e:"कुरुक्षेत्र महाभारत युद्ध से संबंधित है।"},
+{q:"सूरजकुंड मेला किस जिले में लगता है?",o:["फरीदाबाद","जींद","हिसार","सिरसा"],a:0,e:"सूरजकुंड मेला फरीदाबाद में आयोजित होता है।"},
+{q:"पानीपत का प्रथम युद्ध कब हुआ?",o:["1526","1556","1761","1857"],a:0,e:"पानीपत का प्रथम युद्ध 1526 में हुआ था।"},
+{q:"हरियाणा का राज्य पक्षी कौन-सा है?",o:["मोर","काला तीतर","तोता","हंस"],a:1,e:"काला तीतर हरियाणा का राज्य पक्षी है।"},
+{q:"भारत का राष्ट्रीय पशु कौन-सा है?",o:["हाथी","बाघ","शेर","हिरण"],a:1,e:"बाघ भारत का राष्ट्रीय पशु है।"},
+{q:"भारतीय संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],a:2,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{q:"भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?",o:["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],a:1,e:"राष्ट्रपति का कार्यकाल 5 वर्ष होता है।"},
+{q:"लोकसभा का सामान्य कार्यकाल कितना है?",o:["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],a:1,e:"लोकसभा का सामान्य कार्यकाल 5 वर्ष है।"},
+{q:"भारत में आपातकाल की घोषणा कौन करता है?",o:["प्रधानमंत्री","राष्ट्रपति","मुख्यमंत्री","राज्यपाल"],a:1,e:"संविधान के प्रावधानों के अनुसार राष्ट्रपति आपातकाल की घोषणा करते हैं।"},
+{q:"पुलिस का प्रमुख कार्य क्या है?",o:["केवल कर वसूलना","कानून व्यवस्था बनाए रखना","विद्यालय चलाना","सड़क बनाना"],a:1,e:"पुलिस कानून व्यवस्था बनाए रखने और अपराध रोकने का कार्य करती है।"},
+{q:"FIR का पूरा नाम क्या है?",o:["First Information Report","Final Investigation Record","First Inquiry Rule","File Information Report"],a:0,e:"FIR का पूरा नाम First Information Report है।"},
+{q:"संज्ञेय अपराध में पुलिस सामान्यतः क्या कर सकती है?",o:["कानून के अनुसार बिना वारंट गिरफ्तारी","केवल जुर्माना","कोई कार्रवाई नहीं","केवल समझौता"],a:0,e:"संज्ञेय अपराध में लागू कानून के अनुसार पुलिस बिना वारंट गिरफ्तारी कर सकती है।"},
+{q:"200 का 25 प्रतिशत कितना है?",o:["25","40","50","75"],a:2,e:"200 × 25/100 = 50।"},
+{q:"500 रुपये की वस्तु 600 रुपये में बेची गई। लाभ कितना है?",o:["50 रुपये","100 रुपये","150 रुपये","200 रुपये"],a:1,e:"लाभ = 600 - 500 = 100 रुपये।"},
+{q:"एक किलोमीटर में कितने मीटर होते हैं?",o:["100","500","1000","1500"],a:2,e:"एक किलोमीटर में 1000 मीटर होते हैं।"},
+{q:"12 × 8 का मान कितना है?",o:["86","92","96","108"],a:2,e:"12 × 8 = 96।"},
+{q:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",o:["20","24","30","32"],a:3,e:"हर संख्या दोगुनी हो रही है। अगली संख्या 32 है।"},
+{q:"यदि आज सोमवार है, तो 10 दिन बाद कौन-सा दिन होगा?",o:["बुधवार","गुरुवार","शुक्रवार","शनिवार"],a:1,e:"7 दिन बाद सोमवार और 10 दिन बाद गुरुवार होगा।"},
+{q:"अलग शब्द चुनें।",o:["सेब","आम","गाजर","केला"],a:2,e:"गाजर सब्जी है, बाकी फल हैं।"},
+{q:"पुस्तक का संबंध पढ़ने से है, भोजन का संबंध किससे है?",o:["पीने","खाने","लिखने","चलने"],a:1,e:"पुस्तक पढ़ी जाती है और भोजन खाया जाता है।"},
+{q:"मानव शरीर में रक्त को छानने का काम कौन करता है?",o:["हृदय","फेफड़े","गुर्दे","आमाशय"],a:2,e:"गुर्दे रक्त से अपशिष्ट पदार्थ छानते हैं।"},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1,e:"पानी का रासायनिक सूत्र H2O है।"},
+{q:"बल की SI इकाई क्या है?",o:["जूल","वाट","न्यूटन","पास्कल"],a:2,e:"बल की SI इकाई न्यूटन है।"},
+{q:"पौधे प्रकाश संश्लेषण में कौन-सी गैस लेते हैं?",o:["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],a:1,e:"पौधे प्रकाश संश्लेषण में कार्बन डाइऑक्साइड लेते हैं।"},
+{q:"'दिन' का विलोम शब्द क्या है?",o:["सुबह","शाम","रात","दोपहर"],a:2,e:"दिन का विलोम रात है।"},
+{q:"'सूर्य' का पर्यायवाची शब्द कौन-सा है?",o:["रवि","रात्रि","जल","पवन"],a:0,e:"रवि सूर्य का पर्यायवाची है।"}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let remaining=30*60;
+let finished=false;
+
+function showQuestion(){
+ if(finished)return;
+ const q=questions[current];
+ document.getElementById("progress").textContent=`प्रश्न ${current+1} / ${questions.length}`;
+ document.getElementById("question").textContent=(current+1)+". "+q.q;
+ document.getElementById("options").innerHTML=q.o.map((op,i)=>
+ `<label class="option"><input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""} onchange="saveAnswer(${i})"> ${op}</label>`
+ ).join("");
+ document.querySelectorAll(".num").forEach((el,i)=>{
+ el.classList.toggle("active",i===current);
+ el.classList.toggle("done",answers[i]!==null);
+ });
+}
+function saveAnswer(i){answers[current]=i;showQuestion()}
+function previousQuestion(){if(current>0){current--;showQuestion()}}
+function nextQuestion(){if(current<questions.length-1){current++;showQuestion()}}
+function makeNumbers(){
+ document.getElementById("numbers").innerHTML=questions.map((q,i)=>
+ `<span class="num" onclick="goTo(${i})">${i+1}</span>`).join("");
+}
+function goTo(i){current=i;showQuestion()}
+function submitTest(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+ finishTest();
+}
+function finishTest(){
+ if(finished)return;
+ finished=true;
+ clearInterval(clock);
+ let score=0,attempted=0;
+ questions.forEach((q,i)=>{
+ if(answers[i]!==null)attempted++;
+ if(answers[i]===q.a)score++;
+ });
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=`आपका स्कोर: ${score} / ${questions.length}`;
+ document.getElementById("details").textContent=`कुल प्रश्न: 30 | हल किए: ${attempted} | छोड़े: ${30-attempted} | गलत उत्तर: ${attempted-score}`;
+ document.getElementById("review").innerHTML=questions.map((q,i)=>{
+ let ok=answers[i]===q.a;
+ return `<div class="review">
+ <b>${i+1}. ${q.q}</b>
+ <p class="${ok?"correct":"wrong"}">${answers[i]===null?"उत्तर नहीं दिया":ok?"सही उत्तर":"आपका उत्तर: "+q.o[answers[i]]}</p>
+ <p><b>सही उत्तर:</b> ${q.o[q.a]}</p>
+ <p><b>व्याख्या:</b> ${q.e}</p>
+ </div>`;
+ }).join("");
+ window.scrollTo(0,0);
+}
+makeNumbers();
+showQuestion();
+const clock=setInterval(()=>{
+ if(finished)return;
+ remaining--;
+ let m=Math.floor(remaining/60),s=remaining%60;
+ document.getElementById("timer").textContent=`समय: ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ if(remaining<=0)finishTest();
+},1000);
+</script>
+</body>
+</html>
