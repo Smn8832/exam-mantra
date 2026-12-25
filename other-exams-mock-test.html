@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>अन्य सरकारी परीक्षाएँ मॉक टेस्ट | Exam Mantra</title>
+<meta name="description" content="लेखपाल, पटवारी, ग्राम सचिव, वनरक्षक और क्लर्क परीक्षा के लिए मुफ्त ऑनलाइन मॉक टेस्ट।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#222}
+header{background:#123b69;color:white;text-align:center;padding:20px}
+main{max-width:850px;margin:20px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+button{border:0;padding:12px 17px;border-radius:8px;background:#15569a;color:white;font-size:16px;cursor:pointer;margin:5px}
+#timer{font-size:20px;font-weight:bold;color:#c62828}
+#questionArea,#result{display:none}
+.option{display:block;background:#f1f5f9;padding:12px;margin:9px 0;border-radius:8px;cursor:pointer}
+.option input{margin-right:8px}
+.small{color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>📋 अन्य सरकारी परीक्षाएँ मॉक टेस्ट</h1>
+<p>लेखपाल • पटवारी • ग्राम सचिव • वनरक्षक • क्लर्क</p>
+</header>
+<main>
+<div class="panel" id="start">
+<h2>मुफ्त ऑनलाइन मॉक टेस्ट</h2>
+<p>कुल प्रश्न: 30</p>
+<p>समय: 30 मिनट</p>
+<p>प्रत्येक प्रश्न: 1 अंक</p>
+<p class="small">यह अभ्यास टेस्ट है, आधिकारिक प्रश्नपत्र नहीं। अलग-अलग राज्यों की भर्ती का पाठ्यक्रम अलग हो सकता है।</p>
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+</div>
+
+<div class="panel" id="questionArea">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<strong id="progress"></strong>
+<span id="timer">30:00</span>
+</div>
+<hr>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div style="text-align:center">
+<button onclick="previousQuestion()">पिछला</button>
+<button onclick="nextQuestion()">अगला</button>
+<button onclick="submitTest()">टेस्ट जमा करें</button>
+</div>
+<div id="navigation" style="margin-top:15px"></div>
+</div>
+
+<div class="panel" id="result">
+<h2>आपका परिणाम</h2>
+<h3 id="score"></h3>
+<p id="summary"></p>
+<div id="review"></div>
+<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+</div>
+
+<p style="text-align:center"><a href="other-exams.html">← तैयारी पेज पर वापस जाएँ</a></p>
+</main>
+
+<script>
+const questions=[
+{q:"पटवारी का मुख्य कार्य क्या है?",o:["रेल संचालन","भूमि अभिलेख रखना","डाक वितरण","बैंक प्रबंधन"],a:1,e:"पटवारी भूमि और राजस्व अभिलेखों से संबंधित कार्य करता है।"},
+{q:"खसरा किससे संबंधित अभिलेख है?",o:["भूमि और फसल विवरण","बैंक खाता","वाहन पंजीकरण","विद्यालय उपस्थिति"],a:0,e:"खसरे में खेत और फसल संबंधी विवरण दर्ज होते हैं।"},
+{q:"ग्राम पंचायत के प्रमुख को कई राज्यों में क्या कहते हैं?",o:["राज्यपाल","सरपंच","तहसीलदार","कलेक्टर"],a:1,e:"कई राज्यों में ग्राम पंचायत के प्रमुख को सरपंच कहा जाता है।"},
+{q:"विश्व वन दिवस कब मनाया जाता है?",o:["21 मार्च","5 जून","15 अगस्त","10 दिसंबर"],a:0,e:"विश्व वन दिवस 21 मार्च को मनाया जाता है।"},
+{q:"लेखपाल किस विभाग से संबंधित पद है?",o:["रेल विभाग","राजस्व विभाग","डाक विभाग","रक्षा विभाग"],a:1,e:"लेखपाल राजस्व और भूमि अभिलेखों से जुड़ा पद है।"},
+{q:"ग्राम सभा में कौन शामिल होते हैं?",o:["ग्राम क्षेत्र के पंजीकृत मतदाता","केवल सरपंच","केवल शिक्षक","केवल सरकारी कर्मचारी"],a:0,e:"ग्राम सभा में ग्राम पंचायत क्षेत्र के पंजीकृत मतदाता शामिल होते हैं।"},
+{q:"वनों की कटाई से कौन-सी समस्या बढ़ती है?",o:["मृदा अपरदन","जल संरक्षण","वर्षा में निश्चित वृद्धि","जैव विविधता में वृद्धि"],a:0,e:"वनों की कटाई से मिट्टी का कटाव बढ़ सकता है।"},
+{q:"जिला प्रशासन का प्रमुख अधिकारी सामान्यतः कौन होता है?",o:["जिलाधिकारी","ग्राम सेवक","डाकपाल","प्रधानाचार्य"],a:0,e:"जिलाधिकारी जिला प्रशासन का प्रमुख अधिकारी होता है।"},
+{q:"वन्यजीव संरक्षण अधिनियम किस वर्ष बना?",o:["1972","1980","1986","1991"],a:0,e:"वन्यजीव संरक्षण अधिनियम 1972 में बनाया गया।"},
+{q:"सामाजिक वानिकी का उद्देश्य क्या है?",o:["समुदाय की जरूरतों के लिए वृक्षारोपण","खनन","सड़क निर्माण","उद्योग लगाना"],a:0,e:"सामाजिक वानिकी में समुदाय की जरूरतों के लिए पेड़ लगाए जाते हैं।"},
+{q:"भूमि का नक्शा किस काम आता है?",o:["खेत की स्थिति और सीमा जानने","बैंक खाता खोलने","स्कूल प्रवेश","वाहन चलाने"],a:0,e:"भूमि नक्शे से खेतों की स्थिति और सीमाएँ समझी जाती हैं।"},
+{q:"तहसील स्तर पर राजस्व प्रशासन का प्रमुख अधिकारी सामान्यतः कौन होता है?",o:["तहसीलदार","सरपंच","सांसद","महापौर"],a:0,e:"तहसीलदार तहसील के राजस्व प्रशासन से जुड़ा अधिकारी होता है।"},
+{q:"वनों से हमें क्या प्राप्त होता है?",o:["लकड़ी और औषधीय वनस्पति","केवल पेट्रोल","केवल लोहा","केवल नमक"],a:0,e:"वनों से लकड़ी, फल और औषधीय वनस्पति जैसे संसाधन मिलते हैं।"},
+{q:"ग्राम पंचायत का प्रमुख कार्य क्या है?",o:["स्थानीय विकास","रेलवे संचालन","पासपोर्ट जारी करना","मुद्रा छापना"],a:0,e:"ग्राम पंचायत स्थानीय विकास और नागरिक सुविधाओं से जुड़े कार्य करती है।"},
+{q:"भूमि की खरीद-बिक्री के पंजीकरण का कार्य सामान्यतः कहाँ होता है?",o:["उप-पंजीयक कार्यालय","थाना","डाकघर","विद्यालय"],a:0,e:"भूमि की रजिस्ट्री उप-पंजीयक कार्यालय में होती है।"},
+{q:"मनरेगा का संबंध किससे है?",o:["ग्रामीण रोजगार","शहरी रेल सेवा","बैंक बीमा","उच्च शिक्षा"],a:0,e:"मनरेगा ग्रामीण परिवारों को मजदूरी आधारित रोजगार उपलब्ध कराने से जुड़ी योजना है।"},
+{q:"वनरक्षक का प्रमुख कार्य क्या है?",o:["वन और वन्यजीवों की सुरक्षा","रेल टिकट जाँचना","बैंक लेखा","डाक वितरण"],a:0,e:"वनरक्षक वन क्षेत्र और वन्यजीवों की सुरक्षा में सहायता करता है।"},
+{q:"पंचायतों को संवैधानिक दर्जा किस संशोधन से मिला?",o:["61वाँ","73वाँ","74वाँ","86वाँ"],a:1,e:"73वें संविधान संशोधन से पंचायतों को संवैधानिक दर्जा मिला।"},
+{q:"भूमि अभिलेखों में नामांतरण का अर्थ क्या है?",o:["स्वामित्व परिवर्तन दर्ज करना","फसल काटना","सिंचाई करना","कर भुगतान रोकना"],a:0,e:"नामांतरण में भूमि के स्वामित्व परिवर्तन को अभिलेखों में दर्ज किया जाता है।"},
+{q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{q:"200 का 25 प्रतिशत कितना है?",o:["25","40","50","75"],a:2,e:"200 × 25/100 = 50।"},
+{q:"12 × 8 कितना होता है?",o:["86","96","106","116"],a:1,e:"12 × 8 = 96।"},
+{q:"500 रुपये में खरीदी वस्तु 600 रुपये में बेची। लाभ कितना है?",o:["50 रुपये","100 रुपये","150 रुपये","200 रुपये"],a:1,e:"लाभ = 600 − 500 = 100 रुपये।"},
+{q:"एक किलोमीटर में कितने मीटर होते हैं?",o:["100","500","1000","1500"],a:2,e:"एक किलोमीटर में 1000 मीटर होते हैं।"},
+{q:"श्रृंखला पूरी करें: 2, 4, 6, 8, ?",o:["9","10","11","12"],a:1,e:"हर बार 2 जोड़ा जा रहा है। अगली संख्या 10 है।"},
+{q:"श्रृंखला पूरी करें: 5, 10, 15, 20, ?",o:["22","24","25","30"],a:2,e:"हर बार 5 जोड़ा जा रहा है।"},
+{q:"इनमें से अलग कौन है?",o:["सेब","आम","केला","आलू"],a:3,e:"आलू सब्जी है, जबकि बाकी फल हैं।"},
+{q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2,e:"एक सप्ताह में 7 दिन होते हैं।"},
+{q:"'लाभ' का विलोम शब्द क्या है?",o:["फायदा","हानि","आय","धन"],a:1,e:"लाभ का विलोम हानि है।"},
+{q:"'जो कभी न मरे' उसके लिए एक शब्द क्या है?",o:["अमर","नश्वर","मृत","जीवित"],a:0,e:"जो कभी न मरे उसे अमर कहते हैं।"}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let remaining=1800;
+let interval=null;
+let finished=false;
+
+function startTest(){
+document.getElementById("start").style.display="none";
+document.getElementById("questionArea").style.display="block";
+showQuestion();
+drawNavigation();
+interval=setInterval(()=>{
+remaining--;
+let m=Math.floor(remaining/60),s=remaining%60;
+document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(remaining<=0)submitTest(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("progress").textContent="प्रश्न "+(current+1)+" / "+questions.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("options").innerHTML="";
+q.o.forEach((op,i)=>{
+let label=document.createElement("label");
+label.className="option";
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.checked=answers[current]===i;
+radio.onchange=()=>{answers[current]=i;drawNavigation();};
+label.appendChild(radio);
+label.appendChild(document.createTextNode(op));
+document.getElementById("options").appendChild(label);
+});
+}
+
+function drawNavigation(){
+let box=document.getElementById("navigation");
+box.innerHTML="<strong>प्रश्न चुनें:</strong><br>";
+questions.forEach((q,i)=>{
+let b=document.createElement("button");
+b.textContent=i+1;
+b.style.background=answers[i]!==null?"#16803c":"#64748b";
+b.onclick=()=>{current=i;showQuestion();};
+box.appendChild(b);
+});
+}
+
+function previousQuestion(){if(current>0){current--;showQuestion();}}
+function nextQuestion(){if(current<questions.length-1){current++;showQuestion();}}
+
+function submitTest(auto=false){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let correct=0,wrong=0,unanswered=0;
+questions.forEach((q,i)=>{
+if(answers[i]===null)unanswered++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+document.getElementById("questionArea").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent="आपका स्कोर: "+correct+" / "+questions.length;
+document.getElementById("summary").textContent="सही: "+correct+" | गलत: "+wrong+" | छोड़े गए: "+unanswered;
+let review=document.getElementById("review");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="panel";
+let h=document.createElement("strong");
+h.textContent=(i+1)+". "+q.q;
+let p1=document.createElement("p");
+p1.textContent="आपका उत्तर: "+(answers[i]===null?"उत्तर नहीं दिया":q.o[answers[i]]);
+let p2=document.createElement("p");
+p2.textContent="सही उत्तर: "+q.o[q.a];
+let p3=document.createElement("p");
+p3.textContent=q.e;
+div.append(h,p1,p2,p3);
+review.appendChild(div);
+});
+}
+</script>
+</body>
+</html>
