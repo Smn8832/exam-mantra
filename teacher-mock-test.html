@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Teacher मॉक टेस्ट | Exam Mantra</title>
+<meta name="description" content="HTET, REET और CTET की तैयारी के लिए मुफ्त Teacher ऑनलाइन मॉक टेस्ट।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#222}
+header{background:#123d70;color:white;text-align:center;padding:20px}
+main{max-width:850px;margin:20px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+button{border:0;padding:12px 17px;border-radius:8px;background:#0b63ce;color:white;font-size:16px;cursor:pointer;margin:5px}
+#timer{font-weight:bold;color:#c62828;font-size:20px}
+#questionArea,#result{display:none}
+.option{display:block;background:#f1f5f9;padding:13px;margin:10px 0;border-radius:8px;cursor:pointer}
+.option input{margin-right:8px}
+.small{color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Teacher मॉक टेस्ट</h1>
+<p>HTET • REET • CTET | Exam Mantra</p>
+</header>
+<main>
+<div class="panel" id="start">
+<h2>Teacher अभ्यास परीक्षा</h2>
+<p>कुल प्रश्न: 30</p>
+<p>समय: 30 मिनट</p>
+<p>प्रत्येक प्रश्न: 1 अंक</p>
+<p class="small">यह सामान्य अभ्यास टेस्ट है, आधिकारिक प्रश्नपत्र नहीं। अलग-अलग परीक्षाओं का पाठ्यक्रम और पैटर्न भिन्न हो सकता है।</p>
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+</div>
+
+<div class="panel" id="questionArea">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<strong id="progress"></strong>
+<span id="timer">30:00</span>
+</div>
+<hr>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div style="text-align:center">
+<button onclick="previousQuestion()">पिछला</button>
+<button onclick="nextQuestion()">अगला</button>
+<button onclick="submitTest()">टेस्ट जमा करें</button>
+</div>
+<div id="navigation" style="margin-top:15px"></div>
+</div>
+
+<div class="panel" id="result">
+<h2>आपका परिणाम</h2>
+<h3 id="score"></h3>
+<p id="summary"></p>
+<div id="review"></div>
+<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+</div>
+<p style="text-align:center"><a href="teacher.html">← Teacher तैयारी पेज पर वापस जाएँ</a></p>
+</main>
+
+<script>
+const questions=[
+{q:"बाल विकास का संबंध मुख्य रूप से किससे है?",o:["केवल शारीरिक परिवर्तन","बच्चे के समग्र विकास से","केवल भाषा से","केवल खेल से"],a:1,e:"बाल विकास में शारीरिक, मानसिक, सामाजिक और भावनात्मक विकास शामिल हैं।"},
+{q:"पियाजे के अनुसार संवेदी-गामक अवस्था की आयु क्या है?",o:["जन्म से 2 वर्ष","2 से 7 वर्ष","7 से 11 वर्ष","11 वर्ष से अधिक"],a:0,e:"पियाजे के अनुसार पहली अवस्था जन्म से लगभग 2 वर्ष तक होती है।"},
+{q:"विकास की प्रक्रिया कैसी होती है?",o:["अचानक समाप्त","निरंतर","केवल बचपन तक","सभी में समान गति से"],a:1,e:"विकास एक निरंतर प्रक्रिया है।"},
+{q:"व्यक्तिगत भिन्नताओं का अर्थ क्या है?",o:["सभी बच्चे समान हैं","बच्चों में क्षमताओं और रुचियों का अंतर","केवल आयु का अंतर","केवल ऊँचाई का अंतर"],a:1,e:"प्रत्येक बच्चे की क्षमता, रुचि और सीखने की गति अलग हो सकती है।"},
+{q:"कोहलबर्ग का सिद्धांत किससे संबंधित है?",o:["भाषा विकास","नैतिक विकास","शारीरिक विकास","स्मृति विकास"],a:1,e:"कोहलबर्ग ने नैतिक विकास के सिद्धांत का प्रतिपादन किया।"},
+{q:"समावेशी शिक्षा का मुख्य उद्देश्य क्या है?",o:["केवल प्रतिभाशाली बच्चों को पढ़ाना","सभी बच्चों को साथ सीखने का अवसर देना","कमजोर बच्चों को अलग करना","केवल परीक्षा कराना"],a:1,e:"समावेशी शिक्षा सभी बच्चों की भागीदारी और समान अवसर पर बल देती है।"},
+{q:"प्रेरणा का सीखने पर क्या प्रभाव पड़ता है?",o:["सीखना रोकती है","सीखने में रुचि बढ़ाती है","कोई प्रभाव नहीं","केवल दंड देती है"],a:1,e:"प्रेरणा सीखने की रुचि और प्रयास को बढ़ाती है।"},
+{q:"रचनावादी दृष्टिकोण में बच्चा क्या करता है?",o:["केवल याद करता है","ज्ञान का सक्रिय निर्माण करता है","केवल शिक्षक को सुनता है","प्रश्न नहीं पूछता"],a:1,e:"रचनावाद में विद्यार्थी अनुभवों के आधार पर ज्ञान का निर्माण करता है।"},
+{q:"प्रारंभिक मूल्यांकन का उद्देश्य क्या है?",o:["सीखने की कठिनाइयों को पहचानना","केवल अंतिम अंक देना","बच्चों को दंड देना","कक्षा समाप्त करना"],a:0,e:"प्रारंभिक मूल्यांकन से विद्यार्थी की जरूरतों और कठिनाइयों की पहचान होती है।"},
+{q:"बाल-केंद्रित शिक्षा में मुख्य स्थान किसका होता है?",o:["पाठ्यपुस्तक","विद्यार्थी","केवल परीक्षा","केवल प्रशासन"],a:1,e:"बाल-केंद्रित शिक्षा में विद्यार्थी की जरूरत और रुचि केंद्र में होती है।"},
+{q:"शिक्षण का प्रभावी तरीका कौन-सा है?",o:["केवल रटना","गतिविधि और सहभागिता आधारित शिक्षण","केवल दंड","बिना उद्देश्य पढ़ाना"],a:1,e:"गतिविधि आधारित शिक्षण में विद्यार्थी सक्रिय रूप से सीखते हैं।"},
+{q:"पाठ योजना बनाने का मुख्य उद्देश्य क्या है?",o:["समय नष्ट करना","शिक्षण को व्यवस्थित बनाना","केवल गृहकार्य देना","परीक्षा रद्द करना"],a:1,e:"पाठ योजना शिक्षण उद्देश्यों और गतिविधियों को व्यवस्थित करती है।"},
+{q:"शिक्षण सहायक सामग्री का उपयोग क्यों किया जाता है?",o:["विषय को स्पष्ट बनाने के लिए","कक्षा रोकने के लिए","केवल सजावट के लिए","समय बढ़ाने के लिए"],a:0,e:"सहायक सामग्री कठिन अवधारणाओं को समझने में मदद करती है।"},
+{q:"प्रश्न पूछने की तकनीक किसमें सहायक है?",o:["विद्यार्थियों की सोच विकसित करने में","केवल अनुशासन तोड़ने में","सीखना रोकने में","पाठ्यक्रम हटाने में"],a:0,e:"उचित प्रश्न विद्यार्थियों की समझ और चिंतन को बढ़ाते हैं।"},
+{q:"सतत एवं व्यापक मूल्यांकन का उद्देश्य क्या है?",o:["केवल वार्षिक परीक्षा","विभिन्न पक्षों का नियमित मूल्यांकन","केवल उपस्थिति","केवल गृहकार्य"],a:1,e:"इसमें विद्यार्थी के शैक्षिक और सह-शैक्षिक पक्षों का मूल्यांकन होता है।"},
+{q:"शिक्षक को कक्षा में कैसा वातावरण बनाना चाहिए?",o:["भयपूर्ण","सहयोगात्मक और सुरक्षित","भेदभावपूर्ण","दंड आधारित"],a:1,e:"सुरक्षित और सहयोगात्मक वातावरण सीखने में मदद करता है।"},
+{q:"'विद्यालय' शब्द का सही अर्थ क्या है?",o:["खेल का स्थान","विद्या प्राप्त करने का स्थान","बाजार","अस्पताल"],a:1,e:"विद्यालय का अर्थ विद्या प्राप्त करने का स्थान है।"},
+{q:"'आकाश' का पर्यायवाची शब्द कौन-सा है?",o:["गगन","पाताल","धरती","जल"],a:0,e:"गगन आकाश का पर्यायवाची है।"},
+{q:"'लाभ' का विलोम शब्द क्या है?",o:["फायदा","हानि","उपकार","आय"],a:1,e:"लाभ का विलोम हानि है।"},
+{q:"'सुंदर' शब्द का भाववाचक संज्ञा रूप क्या है?",o:["सुंदरता","सुंदरी","सुंदरतम","सुंदरपन"],a:0,e:"सुंदरता भाववाचक संज्ञा है।"},
+{q:"'राम पुस्तक पढ़ता है' वाक्य में क्रिया कौन-सी है?",o:["राम","पुस्तक","पढ़ता है","कोई नहीं"],a:2,e:"पढ़ता है कार्य का बोध कराने वाली क्रिया है।"},
+{q:"Choose the correct plural of 'Child'.",o:["Childs","Children","Childes","Childrens"],a:1,e:"The plural form of child is children."},
+{q:"Choose the opposite of 'Ancient'.",o:["Old","Modern","Past","Historic"],a:1,e:"Modern is the opposite of ancient."},
+{q:"Fill in the blank: She ___ a teacher.",o:["am","are","is","be"],a:2,e:"With 'she', the correct helping verb is 'is'."},
+{q:"Which word is a noun?",o:["Run","Beautiful","Teacher","Quickly"],a:2,e:"Teacher is a noun because it names a person."},
+{q:"What is 25% of 200?",o:["25","40","50","75"],a:2,e:"200 × 25 / 100 = 50."},
+{q:"यदि 8 × 7 = ?",o:["54","56","58","64"],a:1,e:"8 × 7 = 56."},
+{q:"एक त्रिभुज के तीनों कोणों का योग कितना होता है?",o:["90°","180°","270°","360°"],a:1,e:"त्रिभुज के आंतरिक कोणों का योग 180° होता है।"},
+{q:"पर्यावरण में जैविक घटक कौन-सा है?",o:["जल","वायु","पौधा","मिट्टी"],a:2,e:"पौधा एक जीवित घटक है, इसलिए जैविक घटक है।"},
+{q:"जल संरक्षण का अच्छा उपाय कौन-सा है?",o:["नल खुला छोड़ना","वर्षा जल संचयन","जल व्यर्थ बहाना","जल स्रोत प्रदूषित करना"],a:1,e:"वर्षा जल संचयन से पानी बचाया और संग्रहित किया जा सकता है।"}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let remaining=1800;
+let interval=null;
+let finished=false;
+
+function startTest(){
+document.getElementById("start").style.display="none";
+document.getElementById("questionArea").style.display="block";
+showQuestion();
+drawNavigation();
+interval=setInterval(()=>{
+remaining--;
+let m=Math.floor(remaining/60),s=remaining%60;
+document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(remaining<=0)submitTest(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("progress").textContent="प्रश्न "+(current+1)+" / "+questions.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("options").innerHTML="";
+q.o.forEach((op,i)=>{
+let label=document.createElement("label");
+label.className="option";
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.checked=answers[current]===i;
+radio.onchange=()=>{answers[current]=i;drawNavigation();};
+label.appendChild(radio);
+label.appendChild(document.createTextNode(op));
+document.getElementById("options").appendChild(label);
+});
+}
+
+function drawNavigation(){
+let box=document.getElementById("navigation");
+box.innerHTML="<strong>प्रश्न चुनें:</strong><br>";
+questions.forEach((q,i)=>{
+let b=document.createElement("button");
+b.textContent=i+1;
+b.style.background=answers[i]!==null?"#16803c":"#64748b";
+b.onclick=()=>{current=i;showQuestion();};
+box.appendChild(b);
+});
+}
+
+function previousQuestion(){if(current>0){current--;showQuestion();}}
+function nextQuestion(){if(current<questions.length-1){current++;showQuestion();}}
+
+function submitTest(auto=false){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let correct=0,wrong=0,unanswered=0;
+questions.forEach((q,i)=>{
+if(answers[i]===null)unanswered++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+document.getElementById("questionArea").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent="आपका स्कोर: "+correct+" / "+questions.length;
+document.getElementById("summary").textContent="सही: "+correct+" | गलत: "+wrong+" | छोड़े गए: "+unanswered;
+let review=document.getElementById("review");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="panel";
+let chosen=answers[i]===null?"उत्तर नहीं दिया":q.o[answers[i]];
+let h=document.createElement("strong");
+h.textContent=(i+1)+". "+q.q;
+let p1=document.createElement("p");
+p1.textContent="आपका उत्तर: "+chosen;
+let p2=document.createElement("p");
+p2.textContent="सही उत्तर: "+q.o[q.a];
+let p3=document.createElement("p");
+p3.textContent=q.e;
+div.append(h,p1,p2,p3);
+review.appendChild(div);
+});
+}
+</script>
+</body>
+</html>
