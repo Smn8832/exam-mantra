@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group-D मॉक टेस्ट | Exam Mantra</title>
+<meta name="description" content="Group-D परीक्षा के लिए 30 प्रश्नों का मुफ्त ऑनलाइन मॉक टेस्ट।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#222}
+header{background:#123d70;color:white;padding:20px;text-align:center}
+main{max-width:850px;margin:20px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+button{border:0;padding:12px 18px;border-radius:8px;background:#0b63ce;color:white;font-size:16px;cursor:pointer;margin:5px}
+button:disabled{background:#999}
+.option{display:block;background:#f1f5f9;padding:13px;margin:10px 0;border-radius:8px;cursor:pointer}
+.option input{margin-right:8px}
+#timer{font-weight:bold;color:#c62828;font-size:20px}
+#questionArea,#result{display:none}
+.small{color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>🎯 Group-D मॉक टेस्ट</h1>
+<p>आपकी तैयारी, आपकी सफलता</p>
+</header>
+<main>
+<div class="panel" id="start">
+<h2>Group-D अभ्यास परीक्षा</h2>
+<p>कुल प्रश्न: 30</p>
+<p>समय: 30 मिनट</p>
+<p>प्रत्येक प्रश्न: 1 अंक</p>
+<p class="small">यह अभ्यास के लिए तैयार किया गया मॉक टेस्ट है, आधिकारिक प्रश्नपत्र नहीं।</p>
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+</div>
+
+<div class="panel" id="questionArea">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<strong id="progress"></strong>
+<span id="timer">30:00</span>
+</div>
+<hr>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback" class="small"></p>
+<div style="text-align:center">
+<button onclick="previousQuestion()">पिछला</button>
+<button onclick="nextQuestion()">अगला</button>
+<button onclick="submitTest()">टेस्ट जमा करें</button>
+</div>
+<div id="navigation" style="margin-top:15px"></div>
+</div>
+
+<div class="panel" id="result">
+<h2>आपका परिणाम</h2>
+<h3 id="score"></h3>
+<p id="summary"></p>
+<div id="review"></div>
+<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+</div>
+
+<p style="text-align:center"><a href="group-d.html">← Group-D तैयारी पेज पर वापस जाएँ</a></p>
+</main>
+
+<script>
+const questions = [
+{q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{q:"भारत की राजधानी कौन-सी है?",o:["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],a:2,e:"भारत की राजधानी नई दिल्ली है।"},
+{q:"एक किलोमीटर में कितने मीटर होते हैं?",o:["100","500","1000","1500"],a:2,e:"एक किलोमीटर में 1000 मीटर होते हैं।"},
+{q:"15 × 4 कितना होगा?",o:["45","50","60","65"],a:2,e:"15 × 4 = 60।"},
+{q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","बाघ","हाथी","घोड़ा"],a:1,e:"बाघ भारत का राष्ट्रीय पशु है।"},
+{q:"सूर्य किस दिशा से निकलता है?",o:["पश्चिम","उत्तर","दक्षिण","पूर्व"],a:3,e:"सूर्य पूर्व दिशा से उदय होता है।"},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1,e:"पानी का सूत्र H2O है।"},
+{q:"भारत के प्रथम राष्ट्रपति कौन थे?",o:["डॉ. राजेंद्र प्रसाद","डॉ. राधाकृष्णन","जवाहरलाल नेहरू","सरदार पटेल"],a:0,e:"डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"},
+{q:"12 का वर्ग कितना है?",o:["124","144","132","154"],a:1,e:"12 × 12 = 144।"},
+{q:"श्रृंखला पूरी करें: 2, 4, 6, 8, ?",o:["9","10","11","12"],a:1,e:"हर बार 2 जोड़ा जा रहा है। अगली संख्या 10 है।"},
+{q:"भारत का राष्ट्रीय पक्षी कौन है?",o:["तोता","मोर","कबूतर","हंस"],a:1,e:"मोर भारत का राष्ट्रीय पक्षी है।"},
+{q:"मानव शरीर में रक्त पंप करने वाला अंग कौन है?",o:["फेफड़ा","यकृत","हृदय","गुर्दा"],a:2,e:"हृदय रक्त पंप करता है।"},
+{q:"यदि 5 पेन की कीमत 50 रुपये है, तो एक पेन की कीमत क्या होगी?",o:["5 रुपये","10 रुपये","15 रुपये","20 रुपये"],a:1,e:"50 ÷ 5 = 10 रुपये।"},
+{q:"'दिन' का विलोम शब्द क्या है?",o:["सुबह","रात","दोपहर","संध्या"],a:1,e:"दिन का विलोम रात है।"},
+{q:"भारत का राष्ट्रीय फूल कौन-सा है?",o:["गुलाब","कमल","गेंदा","चमेली"],a:1,e:"कमल भारत का राष्ट्रीय फूल है।"},
+{q:"एक दर्जन में कितनी वस्तुएँ होती हैं?",o:["10","12","15","20"],a:1,e:"एक दर्जन में 12 वस्तुएँ होती हैं।"},
+{q:"पृथ्वी का प्राकृतिक उपग्रह कौन है?",o:["सूर्य","मंगल","चंद्रमा","शुक्र"],a:2,e:"चंद्रमा पृथ्वी का प्राकृतिक उपग्रह है।"},
+{q:"भारत में स्वतंत्रता दिवस कब मनाया जाता है?",o:["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],a:1,e:"15 अगस्त को स्वतंत्रता दिवस मनाया जाता है।"},
+{q:"100 का 25 प्रतिशत कितना है?",o:["10","20","25","50"],a:2,e:"100 का 25% = 25।"},
+{q:"श्रृंखला पूरी करें: 5, 10, 15, 20, ?",o:["22","24","25","30"],a:2,e:"हर बार 5 जोड़ा जा रहा है।"},
+{q:"पौधे भोजन किस प्रक्रिया से बनाते हैं?",o:["श्वसन","प्रकाश संश्लेषण","वाष्पीकरण","पाचन"],a:1,e:"पौधे प्रकाश संश्लेषण से भोजन बनाते हैं।"},
+{q:"'जल' का समानार्थी शब्द कौन-सा है?",o:["अग्नि","नीर","वायु","धरती"],a:1,e:"जल का समानार्थी नीर है।"},
+{q:"भारत का सबसे बड़ा राज्य क्षेत्रफल के आधार पर कौन-सा है?",o:["उत्तर प्रदेश","मध्य प्रदेश","राजस्थान","महाराष्ट्र"],a:2,e:"राजस्थान क्षेत्रफल के आधार पर सबसे बड़ा राज्य है।"},
+{q:"9 × 9 कितना होता है?",o:["72","81","90","99"],a:1,e:"9 × 9 = 81।"},
+{q:"कंप्यूटर का मस्तिष्क किसे कहा जाता है?",o:["माउस","कीबोर्ड","CPU","मॉनिटर"],a:2,e:"CPU को कंप्यूटर का मस्तिष्क कहा जाता है।"},
+{q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2,e:"एक सप्ताह में 7 दिन होते हैं।"},
+{q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["महात्मा गांधी","रवीन्द्रनाथ टैगोर","प्रेमचंद","बंकिमचंद्र चट्टोपाध्याय"],a:1,e:"राष्ट्रीय गान जन गण मन रवीन्द्रनाथ टैगोर ने लिखा।"},
+{q:"साधारण नमक का रासायनिक सूत्र क्या है?",o:["H2O","NaCl","CO2","O2"],a:1,e:"साधारण नमक का सूत्र NaCl है।"},
+{q:"यदि आज सोमवार है, तो 3 दिन बाद कौन-सा दिन होगा?",o:["मंगलवार","बुधवार","गुरुवार","शुक्रवार"],a:2,e:"सोमवार के 3 दिन बाद गुरुवार होगा।"},
+{q:"भारत का राष्ट्रीय वृक्ष कौन-सा है?",o:["नीम","पीपल","बरगद","आम"],a:2,e:"बरगद भारत का राष्ट्रीय वृक्ष है।"}
+];
+
+let current=0,answers=Array(questions.length).fill(null),remaining=1800,interval=null,finished=false;
+
+function startTest(){
+document.getElementById("start").style.display="none";
+document.getElementById("questionArea").style.display="block";
+showQuestion();
+drawNavigation();
+interval=setInterval(()=>{
+remaining--;
+let m=Math.floor(remaining/60),s=remaining%60;
+document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(remaining<=0)submitTest(true);
+},1000);
+}
+function showQuestion(){
+let q=questions[current];
+document.getElementById("progress").textContent="प्रश्न "+(current+1)+" / "+questions.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("options").innerHTML="";
+q.o.forEach((op,i)=>{
+let label=document.createElement("label");
+label.className="option";
+let radio=document.createElement("input");
+radio.type="radio";radio.name="answer";radio.checked=answers[current]===i;
+radio.onchange=()=>{answers[current]=i;drawNavigation();};
+label.appendChild(radio);label.appendChild(document.createTextNode(op));
+document.getElementById("options").appendChild(label);
+});
+}
+function drawNavigation(){
+let box=document.getElementById("navigation");box.innerHTML="<strong>प्रश्न चुनें:</strong><br>";
+questions.forEach((q,i)=>{
+let b=document.createElement("button");b.textContent=i+1;
+b.style.background=answers[i]!==null?"#16803c":"#64748b";
+b.onclick=()=>{current=i;showQuestion();};box.appendChild(b);
+});
+}
+function previousQuestion(){if(current>0){current--;showQuestion();}}
+function nextQuestion(){if(current<questions.length-1){current++;showQuestion();}}
+function submitTest(auto=false){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+finished=true;clearInterval(interval);
+let correct=0,wrong=0,unanswered=0;
+questions.forEach((q,i)=>{
+if(answers[i]===null)unanswered++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+document.getElementById("questionArea").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent="आपका स्कोर: "+correct+" / "+questions.length;
+document.getElementById("summary").textContent="सही: "+correct+" | गलत: "+wrong+" | छोड़े गए: "+unanswered;
+let review=document.getElementById("review");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");div.className="panel";
+let chosen=answers[i]===null?"उत्तर नहीं दिया":q.o[answers[i]];
+div.innerHTML="<strong>"+(i+1)+". "+q.q+"</strong><p>आपका उत्तर: "+chosen+"</p><p>सही उत्तर: "+q.o[q.a]+"</p><p>"+q.e+"</p>";
+review.appendChild(div);
+});
+}
+</script>
+</body>
+</html>
