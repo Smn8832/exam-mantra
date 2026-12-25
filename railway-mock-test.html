@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Mock Test | Exam Mantra</title>
+<meta name="description" content="Railway परीक्षा के लिए 30 प्रश्नों का मुफ्त मॉक टेस्ट।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f6fb;color:#182235;line-height:1.6}
+header{background:linear-gradient(120deg,#102a56,#1767a8);color:white;text-align:center;padding:22px 14px}
+.container{max-width:850px;margin:20px auto;padding:0 14px}
+.card{background:white;border:1px solid #dce3ed;border-radius:12px;padding:16px;margin-bottom:14px}
+button{border:0;border-radius:8px;padding:11px 17px;background:#145fa5;color:white;font-size:16px;font-weight:bold;margin:5px;cursor:pointer}
+.secondary{background:#526174}
+.option{display:block;border:1px solid #d6deea;border-radius:8px;padding:10px;margin:9px 0;cursor:pointer}
+.option input{margin-right:8px}
+.option:has(input:checked){background:#eaf3ff;border-color:#367ac0}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold;background:#eaf2fc;padding:12px;border-radius:8px}
+#questionArea h3{font-size:18px}
+#navigation{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#navigation button{width:42px;height:40px;padding:4px;margin:0;background:#dce5f0;color:#182235}
+#navigation button.done{background:#21864b;color:white}
+#navigation button.current{outline:3px solid #145fa5}
+.explanation{background:#edf8ef;padding:12px;border-radius:8px;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;padding:20px;color:#667}
+</style>
+</head>
+<body>
+<header>
+<h1>🚆 EXAM MANTRA</h1>
+<p>Railway परीक्षा विशेष मॉक टेस्ट</p>
+<p>30 प्रश्न • 30 मिनट • उत्तर और व्याख्या</p>
+</header>
+
+<main class="container">
+<section class="card" id="startScreen">
+<h2>Railway मॉक टेस्ट में आपका स्वागत है!</h2>
+<p>इस टेस्ट में गणित, रीजनिंग, सामान्य विज्ञान और सामान्य ज्ञान के 30 अभ्यास प्रश्न हैं।</p>
+<p><b>समय:</b> 30 मिनट | <b>कुल अंक:</b> 30</p>
+<p>सभी प्रश्न हल करने के बाद परिणाम देखें। समय समाप्त होने पर टेस्ट अपने आप जमा हो जाएगा।</p>
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+<a href="railway.html">Railway अभ्यास पेज पर वापस जाएँ</a>
+</section>
+
+<section id="testScreen" class="hidden">
+<div class="info">
+<span>प्रश्न: <span id="progress">1/30</span></span>
+<span>समय: <span id="timer">30:00</span></span>
+<span>हल किए: <span id="attempted">0</span>/30</span>
+</div>
+<div class="card" id="questionArea"></div>
+<div class="card">
+<button class="secondary" onclick="previousQuestion()">पिछला प्रश्न</button>
+<button onclick="nextQuestion()">अगला प्रश्न</button>
+<button onclick="submitTest()">टेस्ट जमा करें</button>
+<h3>प्रश्न सूची</h3>
+<div id="navigation"></div>
+</div>
+</section>
+
+<section id="resultScreen" class="card hidden">
+<h2>आपका परिणाम</h2>
+<h2 id="score"></h2>
+<p id="summary"></p>
+<div id="review"></div>
+<button onclick="restartTest()">दोबारा टेस्ट दें</button>
+<a href="railway.html">Railway अभ्यास पेज पर वापस जाएँ</a>
+</section>
+</main>
+<footer>© Exam Mantra | आपकी तैयारी, आपकी सफलता</footer>
+
+<script>
+const questions=[
+{q:"भारत में पहली यात्री रेलगाड़ी कब चली थी?",o:["1853","1857","1861","1872"],a:0,e:"भारत में पहली यात्री रेलगाड़ी 16 अप्रैल 1853 को मुंबई से ठाणे के बीच चली थी।"},
+{q:"रेलवे बोर्ड की स्थापना किस वर्ष हुई थी?",o:["1901","1905","1911","1920"],a:1,e:"भारतीय रेलवे बोर्ड की स्थापना 1905 में हुई थी।"},
+{q:"भारत की ब्रॉड गेज रेल लाइन की चौड़ाई कितनी है?",o:["1000 मिमी","1435 मिमी","1676 मिमी","762 मिमी"],a:2,e:"भारत में ब्रॉड गेज की चौड़ाई 1676 मिलीमीटर है।"},
+{q:"रेलवे में PNR का पूरा नाम क्या है?",o:["Passenger Name Record","Passenger Number Record","Public Name Register","Personal Number Record"],a:0,e:"PNR का पूरा नाम Passenger Name Record है।"},
+{q:"भारत की पहली मेट्रो रेल सेवा कहाँ शुरू हुई?",o:["दिल्ली","मुंबई","कोलकाता","चेन्नई"],a:2,e:"भारत की पहली मेट्रो सेवा 1984 में कोलकाता में शुरू हुई।"},
+{q:"240 का 25 प्रतिशत कितना है?",o:["40","50","60","80"],a:2,e:"240 का 25% = 240 × 25/100 = 60।"},
+{q:"15 × 12 का मान कितना है?",o:["160","170","180","190"],a:2,e:"15 × 12 = 180।"},
+{q:"480 का 3/4 कितना होगा?",o:["320","340","360","380"],a:2,e:"480 × 3/4 = 360।"},
+{q:"एक वस्तु 500 रुपये में खरीदी और 600 रुपये में बेची। लाभ प्रतिशत कितना है?",o:["10%","15%","20%","25%"],a:2,e:"लाभ 100 रुपये है। लाभ प्रतिशत = 100/500 × 100 = 20%।"},
+{q:"12 और 18 का महत्तम समापवर्तक क्या है?",o:["3","6","9","12"],a:1,e:"12 और 18 का HCF 6 है।"},
+{q:"8 और 12 का लघुत्तम समापवर्त्य क्या है?",o:["16","20","24","48"],a:2,e:"8 और 12 का LCM 24 है।"},
+{q:"60 किमी प्रति घंटे की चाल से 2 घंटे में दूरी कितनी होगी?",o:["100 किमी","110 किमी","120 किमी","140 किमी"],a:2,e:"दूरी = चाल × समय = 60 × 2 = 120 किमी।"},
+{q:"एक वर्ग की भुजा 6 सेमी है। उसका परिमाप कितना होगा?",o:["12 सेमी","18 सेमी","24 सेमी","36 सेमी"],a:2,e:"वर्ग का परिमाप = 4 × 6 = 24 सेमी।"},
+{q:"10, 20 और 30 का औसत कितना है?",o:["15","20","25","30"],a:1,e:"औसत = (10+20+30)/3 = 20।"},
+{q:"1000 रुपये पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?",o:["100","150","200","250"],a:2,e:"साधारण ब्याज = 1000 × 10 × 2 / 100 = 200 रुपये।"},
+{q:"श्रृंखला पूरी करें: 2, 4, 6, 8, __",o:["9","10","11","12"],a:1,e:"हर बार 2 जोड़ा जा रहा है। अगली संख्या 10 है।"},
+{q:"श्रृंखला पूरी करें: 5, 10, 15, 20, __",o:["22","24","25","30"],a:2,e:"हर बार 5 जोड़ा जा रहा है। अगली संख्या 25 है।"},
+{q:"अलग शब्द चुनें: सेब, आम, केला, आलू",o:["सेब","आम","केला","आलू"],a:3,e:"आलू सब्जी है, जबकि बाकी फल हैं।"},
+{q:"यदि CAT को DBU लिखा जाए, तो DOG को कैसे लिखेंगे?",o:["EPH","EOG","DPH","FPI"],a:0,e:"हर अक्षर के बाद अगला अक्षर लिखा गया है: D→E, O→P, G→H।"},
+{q:"उत्तर दिशा की ओर मुँह करके खड़े व्यक्ति के दाएँ कौन-सी दिशा होगी?",o:["पूर्व","पश्चिम","उत्तर","दक्षिण"],a:0,e:"उत्तर की ओर मुँह होने पर दाईं ओर पूर्व दिशा होती है।"},
+{q:"यदि आज सोमवार है, तो 3 दिन बाद कौन-सा दिन होगा?",o:["मंगलवार","बुधवार","गुरुवार","शुक्रवार"],a:2,e:"सोमवार के तीन दिन बाद गुरुवार होगा।"},
+{q:"श्रृंखला पूरी करें: 1, 4, 9, 16, __",o:["20","24","25","36"],a:2,e:"ये 1², 2², 3² और 4² हैं। अगली संख्या 5² = 25 है।"},
+{q:"मानव शरीर का सबसे बड़ा अंग कौन-सा है?",o:["हृदय","त्वचा","यकृत","फेफड़ा"],a:1,e:"त्वचा मानव शरीर का सबसे बड़ा अंग है।"},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1,e:"पानी के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},
+{q:"बल की SI इकाई क्या है?",o:["जूल","न्यूटन","वाट","पास्कल"],a:1,e:"बल की SI इकाई न्यूटन है।"},
+{q:"विद्युत धारा की SI इकाई क्या है?",o:["वोल्ट","ओम","एम्पियर","वाट"],a:2,e:"विद्युत धारा की SI इकाई एम्पियर है।"},
+{q:"पौधे प्रकाश संश्लेषण में कौन-सी गैस लेते हैं?",o:["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड","हाइड्रोजन"],a:2,e:"प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"},
+{q:"विटामिन C की कमी से कौन-सा रोग होता है?",o:["रिकेट्स","स्कर्वी","बेरी-बेरी","रतौंधी"],a:1,e:"विटामिन C की कमी से स्कर्वी रोग हो सकता है।"},
+{q:"पृथ्वी सूर्य की एक परिक्रमा लगभग कितने समय में करती है?",o:["24 घंटे","30 दिन","365¼ दिन","12 घंटे"],a:2,e:"पृथ्वी सूर्य की एक परिक्रमा लगभग 365¼ दिनों में करती है।"},
+{q:"भारत का राष्ट्रीय पशु कौन-सा है?",o:["हाथी","बाघ","शेर","हिरण"],a:1,e:"भारत का राष्ट्रीय पशु बाघ है।"}
+];
+
+let current=0,answers=Array(questions.length).fill(null),remaining=1800,clock=null,finished=false;
+
+function startTest(){
+ document.getElementById("startScreen").classList.add("hidden");
+ document.getElementById("testScreen").classList.remove("hidden");
+ renderQuestion();renderNavigation();updateStats();
+ clock=setInterval(()=>{
+  remaining--;
+  document.getElementById("timer").textContent=formatTime(remaining);
+  if(remaining<=0){submitTest();}
+ },1000);
+}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("progress").textContent=(current+1)+"/"+questions.length;
+ let html="<h3>"+(current+1)+". "+q.q+"</h3>";
+ q.o.forEach((option,i)=>{
+  html+='<label class="option"><input type="radio" name="answer" value="'+i+'" '+(answers[current]===i?"checked":"")+' onchange="chooseAnswer('+i+')"> '+String.fromCharCode(65+i)+". "+option+"</label>";
+ });
+ document.getElementById("questionArea").innerHTML=html;
+ updateNavigation();
+}
+function chooseAnswer(i){answers[current]=i;updateStats();updateNavigation();}
+function renderNavigation(){
+ let html="";
+ questions.forEach((q,i)=>{html+='<button id="nav'+i+'" onclick="goToQuestion('+i+')">'+(i+1)+'</button>';});
+ document.getElementById("navigation").innerHTML=html;
+ updateNavigation();
+}
+function updateNavigation(){
+ questions.forEach((q,i)=>{
+  const b=document.getElementById("nav"+i);
+  if(b){b.className=(answers[i]!==null?"done ":"")+(i===current?"current":"");}
+ });
+}
+function updateStats(){
+ document.getElementById("attempted").textContent=answers.filter(a=>a!==null).length;
+}
+function goToQuestion(i){current=i;renderQuestion();}
+function nextQuestion(){if(current<questions.length-1){current++;renderQuestion();}}
+function previousQuestion(){if(current>0){current--;renderQuestion();}}
+function submitTest(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+ finishTest();
+}
+function finishTest(){
+ finished=true;clearInterval(clock);
+ document.getElementById("testScreen").classList.add("hidden");
+ document.getElementById("resultScreen").classList.remove("hidden");
+ const correct=answers.filter((a,i)=>a===questions[i].a).length;
+ const attempted=answers.filter(a=>a!==null).length;
+ document.getElementById("score").textContent="आपका स्कोर: "+correct+" / 30";
+ document.getElementById("summary").textContent="हल किए: "+attempted+" | सही: "+correct+" | गलत/छूटे: "+(30-correct);
+ let html="";
+ questions.forEach((q,i)=>{
+  html+='<div class="card"><b>'+(i+1)+'. '+q.q+'</b><p>आपका उत्तर: '+(answers[i]===null?"नहीं दिया":q.o[answers[i]])+'</p><p><b>सही उत्तर: '+q.o[q.a]+'</b></p><div class="explanation">'+q.e+'</div></div>';
+ });
+ document.getElementById("review").innerHTML=html;
+}
+function restartTest(){
+ clearInterval(clock);current=0;answers=Array(questions.length).fill(null);remaining=1800;finished=false;
+ document.getElementById("resultScreen").classList.add("hidden");
+ document.getElementById("startScreen").classList.remove("hidden");
+ document.getElementById("timer").textContent="30:00";
+}
+</script>
+</body>
+</html>
